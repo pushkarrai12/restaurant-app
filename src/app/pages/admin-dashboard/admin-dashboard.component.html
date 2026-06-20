@@ -1,0 +1,105 @@
+
+<section class="admin-page">
+
+  <aside class="sidebar">
+    <h2>Food<span>Admin</span></h2>
+
+    <ul>
+      <li class="active"><i class="bi bi-speedometer2"></i> Dashboard</li>
+      <li><i class="bi bi-bag-check-fill"></i> Orders</li>
+      <li><i class="bi bi-egg-fried"></i> Foods</li>
+      <li><i class="bi bi-people-fill"></i> Customers</li>
+      <li><i class="bi bi-gear-fill"></i> Settings</li>
+    </ul>
+  </aside>
+
+  <main class="dashboard">
+
+    <div class="top-bar">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage restaurant orders and food items.</p>
+      </div>
+
+      <button>
+        <i class="bi bi-bell-fill"></i>
+        New Orders
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" *ngFor="let stat of stats">
+        <i [class]="stat.icon"></i>
+        <div>
+          <h3>{{ stat.value }}</h3>
+          <p>{{ stat.title }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+
+      <div class="orders-box">
+        <h2>Recent Orders</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Food</th>
+              <th>Price</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let order of orders">
+              <td>{{ order.customer }}</td>
+              <td>{{ order.food }}</td>
+              <td>₹{{ order.price }}</td>
+              <td>
+                <span [class]="order.statusClass">
+                  {{ order.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="food-form">
+        <h2>Add Food Item</h2>
+
+        <input type="text" placeholder="Food Name" [(ngModel)]="newFood.name">
+        <input type="number" placeholder="Price" [(ngModel)]="newFood.price">
+        <input type="text" placeholder="Image URL" [(ngModel)]="newFood.image">
+
+        <button (click)="addFood()">
+          Add Food
+        </button>
+      </div>
+
+    </div>
+
+    <div class="food-manage">
+      <h2>Manage Foods</h2>
+
+      <div class="food-list">
+        <div class="manage-card" *ngFor="let food of foods">
+          <img [src]="food.image" [alt]="food.name">
+
+          <div>
+            <h3>{{ food.name }}</h3>
+            <p>₹{{ food.price }}</p>
+          </div>
+
+          <button (click)="deleteFood(food.id)">
+            <i class="bi bi-trash3-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</section>

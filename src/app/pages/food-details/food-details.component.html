@@ -1,0 +1,81 @@
+<section class="details-page">
+
+  <div class="details-wrapper">
+
+    <div class="image-box">
+      <img [src]="food.image" [alt]="food.name">
+
+      <div class="discount-badge">
+        20% OFF
+      </div>
+    </div>
+
+    <div class="content-box">
+      <span>{{ food.category }}</span>
+
+      <h1>{{ food.name }}</h1>
+
+      <div class="rating">
+        ⭐ {{ food.rating }} 
+        <small>(120 Reviews)</small>
+      </div>
+
+      <h2>₹{{ food.price * quantity }}</h2>
+
+      <p>{{ food.description }}</p>
+
+      <div class="quantity-box">
+        <button (click)="decreaseQty()">-</button>
+        <strong>{{ quantity }}</strong>
+        <button (click)="increaseQty()">+</button>
+      </div>
+
+      <div class="action-buttons">
+        <button class="cart-btn" routerLink="/cart">
+  Add To Cart
+</button>
+        <button class="buy-btn" routerLink="/checkout">
+  Buy Now
+</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="ingredients-section">
+    <h2>Ingredients</h2>
+
+    <div class="ingredients-grid">
+      <div class="ingredient-card" *ngFor="let item of ingredients">
+        <i [class]="item.icon"></i>
+        <p>{{ item.name }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-section">
+    <h2>Customer Reviews</h2>
+
+    <div class="review-grid">
+      <div class="review-card" *ngFor="let review of reviews">
+        <h3>{{ review.name }}</h3>
+        <p>⭐⭐⭐⭐⭐</p>
+        <span>{{ review.comment }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="related-section">
+    <h2>Related Food Items</h2>
+
+    <div class="related-grid">
+      <div class="related-card" *ngFor="let item of relatedFoods">
+        <img [src]="item.image" [alt]="item.name">
+        <h3>{{ item.name }}</h3>
+        <p>₹{{ item.price }}</p>
+      </div>
+    </div>
+  </div>
+
+</section>

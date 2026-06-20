@@ -1,0 +1,146 @@
+<section class="contact-page">
+
+  <div class="contact-left">
+
+    <span>Book Your Table</span>
+
+    <h1>Reserve Your Special Day</h1>
+
+    <p>
+      Birthday party, family dinner, anniversary aur special celebration
+      ke liye booking available hai.
+    </p>
+
+    <img
+      src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+      alt="Restaurant"
+    >
+
+  </div>
+
+  <div class="contact-right">
+
+    <form [formGroup]="bookingForm" (ngSubmit)="submitForm()">
+
+      <div class="input-box">
+        <input type="text" placeholder="Your Name" formControlName="name">
+
+        <small *ngIf="submitted && bookingForm.controls['name'].errors">
+          Name is required
+        </small>
+      </div>
+
+      <div class="input-box">
+        <input type="text" placeholder="Mobile Number" formControlName="mobile">
+
+        <small *ngIf="submitted && bookingForm.controls['mobile'].errors">
+          Valid mobile number required
+        </small>
+      </div>
+
+      <div class="input-box">
+        <input type="date" formControlName="date">
+
+        <small *ngIf="submitted && bookingForm.controls['date'].errors">
+          Select booking date
+        </small>
+      </div>
+
+      <div class="input-box">
+        <input type="time" formControlName="time">
+
+        <small *ngIf="submitted && bookingForm.controls['time'].errors">
+          Select booking time
+        </small>
+      </div>
+
+      <div class="input-box">
+        <select formControlName="guests">
+          <option value="">Select Guests</option>
+          <option>2 Guests</option>
+          <option>4 Guests</option>
+          <option>6 Guests</option>
+          <option>10 Guests</option>
+        </select>
+
+        <small *ngIf="submitted && bookingForm.controls['guests'].errors">
+          Select guests
+        </small>
+      </div>
+
+      <div class="checkbox-section">
+
+        <label>
+          <input type="checkbox" formControlName="birthday">
+          Birthday Decoration
+        </label>
+
+        <label>
+          <input type="checkbox" formControlName="cake">
+          Cake Setup
+        </label>
+
+        <label>
+          <input type="checkbox" formControlName="music">
+          Music Arrangement
+        </label>
+
+      </div>
+
+      <button type="submit">
+        Reserve Table
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+<section class="location-section">
+
+  <div class="section-title">
+    <span>Find Us</span>
+    <h2>Our Restaurant Location</h2>
+    <p>Jaunpur, Uttar Pradesh me hamare restaurant par visit karein.</p>
+  </div>
+
+  <div class="location-wrapper">
+
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps?q=Jaunpur,Uttar%20Pradesh,India&output=embed"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="whatsapp-box">
+      <div class="whatsapp-icon">
+        <i class="bi bi-whatsapp"></i>
+      </div>
+
+      <h3>WhatsApp Booking</h3>
+
+      <p>
+        Table booking, birthday party booking aur food order ke liye
+        direct WhatsApp par message karein.
+      </p>
+
+      <div class="wa-info">
+        <p><i class="bi bi-geo-alt-fill"></i> Jaunpur, Uttar Pradesh</p>
+        <p><i class="bi bi-telephone-fill"></i> +91 95172 85338</p>
+        <p><i class="bi bi-clock-fill"></i> 10:00 AM - 11:00 PM</p>
+      </div>
+
+      <a
+        href="https://wa.me/919517285338?text=Hello%20I%20want%20to%20book%20a%20table"
+        target="_blank"
+        class="whatsapp-link">
+        <i class="bi bi-whatsapp"></i>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+  </div>
+
+</section>

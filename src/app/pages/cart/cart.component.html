@@ -1,0 +1,83 @@
+<section class="cart-page">
+
+  <div class="cart-header">
+    <span>Shopping Cart</span>
+    <h1>Your Food Cart</h1>
+    <p>Apne selected food items check karein aur checkout karein.</p>
+  </div>
+
+  <div class="cart-wrapper" *ngIf="cartItems.length > 0; else emptyCart">
+
+    <div class="cart-list">
+
+      <div class="cart-card" *ngFor="let item of cartItems">
+        <img [src]="item.image" [alt]="item.name">
+
+        <div class="item-info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.category }}</p>
+          <h4>₹{{ item.price }}</h4>
+        </div>
+<div class="actions">
+  <button (click)="decreaseQty(item)">-</button>
+
+  <span>{{ item.qty }}</span>
+
+  <button (click)="increaseQty(item)">+</button>
+
+  <button class="delete-btn" (click)="removeItem(item.id)">
+    <i class="bi bi-trash-fill"></i>
+  </button>
+</div>
+      </div>
+
+    </div>
+
+    <div class="summary-box">
+      <h2>Order Summary</h2>
+
+      <div class="promo-box">
+        <input type="text" placeholder="Promo Code" [(ngModel)]="promoCode">
+        <button (click)="applyPromo()">Apply</button>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <b>₹{{ getSubtotal() }}</b>
+      </div>
+
+      <div class="summary-row">
+        <span>Delivery Charge</span>
+        <b>₹{{ deliveryCharge }}</b>
+      </div>
+
+      <div class="summary-row discount" *ngIf="discount > 0">
+        <span>Discount</span>
+        <b>- ₹{{ discount }}</b>
+      </div>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <b>₹{{ getTotal() }}</b>
+      </div>
+
+      <button class="checkout-btn" routerLink="/checkout">
+        Proceed To Checkout
+      </button>
+
+      <button class="shopping-btn" routerLink="/menu">
+        Continue Shopping
+      </button>
+    </div>
+
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <h2>🛒 Your cart is empty</h2>
+      <p>Menu page se apna favourite food add karein.</p>
+      <button routerLink="/menu">Go To Menu</button>
+    </div>
+  </ng-template>
+
+</section>

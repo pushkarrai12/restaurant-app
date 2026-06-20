@@ -1,0 +1,108 @@
+<section class="about-page">
+
+  <div class="about-hero">
+    <div class="hero-text">
+      <span>About Our Restaurant</span>
+      <h1>We Serve Fresh, Tasty & Happy Food</h1>
+      <p>
+        Hamare restaurant me Pizza, Momos, Rolls, Biryani, Chinese aur Street Food
+        fresh ingredients ke sath banaya jata hai.
+      </p>
+
+      <div class="hero-buttons">
+        <button routerLink="/menu">Explore Menu</button>
+        <button routerLink="/contact" class="outline-btn">Book Table</button>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="Restaurant">
+      <div class="floating-card">
+        <h3>10+</h3>
+        <p>Years Experience</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <div class="section-title">
+      <span>Why Choose Us</span>
+      <h2>Our Best Features</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <i [class]="feature.icon"></i>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.desc }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="birthday-section">
+    <div class="birthday-img">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=900" alt="Birthday Party">
+    </div>
+
+    <div class="birthday-content">
+      <span>Party Booking</span>
+      <h2>Birthday & Small Party Booking Available</h2>
+      <p>
+        Birthday party, family dinner, friends party aur small celebration ke liye
+        special decoration, cake setup aur food package available hai.
+      </p>
+
+      <div class="party-list">
+        <div>
+          <i class="bi bi-balloon-heart-fill"></i>
+          <p>Birthday Decoration</p>
+        </div>
+
+        <div>
+          <i class="bi bi-cake2-fill"></i>
+          <p>Cake Setup</p>
+        </div>
+
+        <div>
+          <i class="bi bi-music-note-beamed"></i>
+          <p>Music Arrangement</p>
+        </div>
+
+        <div>
+          <i class="bi bi-camera-fill"></i>
+          <p>Photo Corner</p>
+        </div>
+      </div>
+
+     <button routerLink="/party-booking">Book Birthday Party</button>
+    </div>
+  </div>
+
+  <div class="stats-section">
+  <div class="stat-box" *ngFor="let stat of stats">
+
+    <h2>
+      {{ stat.current }}{{ stat.suffix }}
+    </h2>
+
+    <p>{{ stat.title }}</p>
+
+  </div>
+</div>
+
+  <div class="chef-section">
+    <div class="section-title">
+      <span>Our Team</span>
+      <h2>Meet Our Expert Chefs</h2>
+    </div>
+
+    <div class="chef-grid">
+      <div class="chef-card" *ngFor="let chef of chefs">
+        <img [src]="chef.image" [alt]="chef.name">
+        <h3>{{ chef.name }}</h3>
+        <p>{{ chef.role }}</p>
+      </div>
+    </div>
+  </div>
+
+</section>

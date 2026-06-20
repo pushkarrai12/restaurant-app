@@ -1,0 +1,52 @@
+<header class="main-header">
+  <nav class="nav-bar">
+
+    <div class="brand" routerLink="/">
+        
+ <img
+    src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300"
+    alt="FoodHub Logo">
+      <h2>Food<span>Hub</span></h2>
+    </div>
+
+    <ul class="nav-menu" [class.show]="menuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a></li>
+      <li><a routerLink="/menu" routerLinkActive="active">Menu</a></li>
+      <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+      <li>
+  <a routerLink="/login">
+    Login
+  </a>
+</li>
+<li>
+  <a routerLink="/admin-dashboard">Admin</a>
+</li>
+
+<li>
+  <a routerLink="/user-profile" routerLinkActive="active">
+    Profile
+  </a>
+</li>
+
+    </ul>
+
+    <div class="right-icons">
+   <button class="cart-btn" routerLink="/cart">
+  <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png"
+       alt="Cart"
+       class="cart-img">
+  <span>{{ cartCount }}</span>
+</button>
+
+      <button class="order-btn" routerLink="/menu">
+        Order Now
+      </button>
+
+      <button class="menu-btn" (click)="toggleMenu()">
+        <i class="bi" [ngClass]="menuOpen ? 'bi-x-lg' : 'bi-list'"></i>
+      </button>
+    </div>
+
+  </nav>
+</header>

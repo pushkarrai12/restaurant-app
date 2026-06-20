@@ -1,0 +1,107 @@
+<section class="tracking-page">
+
+  <div class="tracking-header">
+    <span>Live Tracking</span>
+    <h1>Track Your Food Order</h1>
+    <p>Your food is being prepared and will reach you soon.</p>
+  </div>
+
+  <div class="tracking-wrapper">
+
+    <div class="tracking-card">
+
+      <div class="bike-animation">
+        🛵
+      </div>
+
+      <h2>Estimated Delivery</h2>
+      <h1>{{ minutesLeft }} Minutes Left</h1>
+
+      <div class="timeline">
+
+        <div
+          class="timeline-step"
+          *ngFor="let step of trackingSteps; let i = index"
+          [class.active]="i <= currentStep">
+
+          <div class="circle">
+            <i [class]="step.icon"></i>
+          </div>
+
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.time }}</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="side-card">
+
+      <div class="delivery-boy">
+        <img
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
+          alt="Delivery Boy">
+
+        <div>
+          <h3>Rahul Delivery</h3>
+          <p>⭐ 4.8 Delivery Partner</p>
+        </div>
+      </div>
+
+      <div class="order-box">
+        <h3>Order Details</h3>
+
+        <div class="order-row">
+          <span>Cheese Pizza x2</span>
+          <b>₹398</b>
+        </div>
+
+        <div class="order-row">
+          <span>Burger x1</span>
+          <b>₹99</b>
+        </div>
+
+        <div class="order-row total">
+          <span>Total</span>
+          <b>₹537</b>
+        </div>
+      </div>
+
+      <div class="support-buttons">
+
+        <a href="tel:+919517285338" class="call-btn">
+          <i class="bi bi-telephone-fill"></i>
+          Call
+        </a>
+
+        <a
+          href="https://wa.me/919517285338?text=Hello%20I%20want%20to%20track%20my%20order"
+          target="_blank"
+          class="wa-btn">
+
+          <i class="bi bi-whatsapp"></i>
+          WhatsApp
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="map-section">
+
+    <iframe
+      src="https://www.google.com/maps?q=Jaunpur,Uttar%20Pradesh,India&output=embed"
+      loading="lazy"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+</section>

@@ -1,0 +1,93 @@
+<section class="party-page">
+
+  <div class="party-hero">
+    <div>
+      <span>Birthday & Party Booking</span>
+      <h1>Celebrate Your Special Day With Us</h1>
+      <p>Birthday, anniversary, family party aur friends celebration ke liye best restaurant setup.</p>
+      <button routerLink="/contact">Contact Now</button>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=900"
+      alt="Birthday Party">
+  </div>
+
+  <div class="package-section">
+    <h2>Party Packages</h2>
+
+    <div class="package-grid">
+      <div class="package-card" *ngFor="let pack of packages">
+        <h3>{{ pack.name }}</h3>
+        <h1>₹{{ pack.price }}</h1>
+        <p>{{ pack.desc }}</p>
+
+        <ul>
+          <li *ngFor="let item of pack.items">✅ {{ item }}</li>
+        </ul>
+
+        <button (click)="selectPackage(pack.name)">
+          Select Package
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-section">
+
+    <div class="booking-left">
+      <span>Book Now</span>
+      <h2>Party Booking Form</h2>
+      <p>Details fill karke party booking request submit karein.</p>
+
+      <img
+        src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900"
+        alt="Party Decoration">
+    </div>
+
+    <form class="booking-form" [formGroup]="partyForm" (ngSubmit)="submitPartyBooking()">
+
+      <input type="text" placeholder="Your Name" formControlName="name">
+      <small *ngIf="submitted && partyForm.controls['name'].errors">Name required</small>
+
+      <input type="text" placeholder="Mobile Number" formControlName="mobile">
+      <small *ngIf="submitted && partyForm.controls['mobile'].errors">Valid mobile required</small>
+
+      <input type="date" formControlName="date">
+      <small *ngIf="submitted && partyForm.controls['date'].errors">Date required</small>
+
+      <input type="time" formControlName="time">
+      <small *ngIf="submitted && partyForm.controls['time'].errors">Time required</small>
+
+      <select formControlName="package">
+        <option value="">Select Package</option>
+        <option>Basic Birthday Package</option>
+        <option>Premium Party Package</option>
+        <option>Royal Celebration Package</option>
+      </select>
+      <small *ngIf="submitted && partyForm.controls['package'].errors">Package required</small>
+
+      <select formControlName="guests">
+        <option value="">Select Guests</option>
+        <option>10 Guests</option>
+        <option>20 Guests</option>
+        <option>30 Guests</option>
+        <option>50 Guests</option>
+      </select>
+
+      <div class="check-boxes">
+        <label><input type="checkbox" formControlName="decoration"> Decoration</label>
+        <label><input type="checkbox" formControlName="cake"> Cake Setup</label>
+        <label><input type="checkbox" formControlName="music"> Music</label>
+        <label><input type="checkbox" formControlName="photo"> Photo Corner</label>
+      </div>
+
+      <textarea placeholder="Special Request" formControlName="message"></textarea>
+
+      <button type="submit">Book Party Now</button>
+
+    </form>
+
+  </div>
+
+</section>

@@ -1,0 +1,86 @@
+<section class="profile-page" [class.dark-mode]="darkMode">
+
+  <div class="profile-header">
+    <span>My Account</span>
+    <h1>User Profile</h1>
+    <p>Apni profile, orders, coupons aur favourite food manage karein.</p>
+  </div>
+
+  <div class="profile-wrapper">
+
+    <div class="profile-card">
+      <div class="profile-img">
+        <img [src]="user.image" alt="User">
+      </div>
+
+      <h2>{{ user.name }}</h2>
+      <p>{{ user.email }}</p>
+
+      <div class="user-info">
+        <div>
+          <i class="bi bi-phone-fill"></i>
+          <span>{{ user.mobile }}</span>
+        </div>
+
+        <div>
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>{{ user.address }}</span>
+        </div>
+      </div>
+
+      <button (click)="toggleDarkMode()">
+        {{ darkMode ? 'Light Mode' : 'Dark Mode' }}
+      </button>
+    </div>
+
+    <div class="profile-content">
+
+      <div class="content-box">
+        <h2>My Orders</h2>
+
+        <div class="order-card" *ngFor="let order of orders">
+          <img [src]="order.image" [alt]="order.name">
+
+          <div>
+            <h3>{{ order.name }}</h3>
+            <p>{{ order.date }}</p>
+          </div>
+
+          <span [class]="order.statusClass">
+            {{ order.status }}
+          </span>
+        </div>
+      </div>
+
+      <div class="content-box">
+        <h2>Favourite Foods</h2>
+
+        <div class="fav-grid">
+          <div class="fav-card" *ngFor="let food of favourites">
+            <img [src]="food.image" [alt]="food.name">
+            <h3>{{ food.name }}</h3>
+            <p>₹{{ food.price }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-box">
+        <h2>Coupons</h2>
+
+        <div class="coupon-card" *ngFor="let coupon of coupons">
+          <div>
+            <h3>{{ coupon.code }}</h3>
+            <p>{{ coupon.desc }}</p>
+          </div>
+
+          <button (click)="copyCoupon(coupon.code)">
+            Copy
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

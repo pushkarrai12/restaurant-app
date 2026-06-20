@@ -1,0 +1,119 @@
+<section class="checkout-page">
+
+  <div class="checkout-header">
+    <span>Secure Checkout</span>
+    <h1>Complete Your Order</h1>
+    <p>Address, payment aur order summary check karke order place karein.</p>
+  </div>
+
+  <div class="checkout-wrapper">
+
+    <form class="checkout-form" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+      <h2>Delivery Details</h2>
+
+      <div class="input-box">
+        <input type="text" placeholder="Full Name" formControlName="name">
+        <small *ngIf="submitted && checkoutForm.controls['name'].errors">Name required</small>
+      </div>
+
+      <div class="input-box">
+        <input type="text" placeholder="Mobile Number" formControlName="mobile">
+        <small *ngIf="submitted && checkoutForm.controls['mobile'].errors">Valid 10 digit mobile required</small>
+      </div>
+
+      <div class="input-box">
+        <textarea placeholder="Full Address" formControlName="address"></textarea>
+        <small *ngIf="submitted && checkoutForm.controls['address'].errors">Address required</small>
+      </div>
+
+      <div class="two-input">
+        <div class="input-box">
+          <input type="text" placeholder="City" formControlName="city">
+          <small *ngIf="submitted && checkoutForm.controls['city'].errors">City required</small>
+        </div>
+
+        <div class="input-box">
+          <input type="text" placeholder="Pincode" formControlName="pincode">
+          <small *ngIf="submitted && checkoutForm.controls['pincode'].errors">Pincode required</small>
+        </div>
+      </div>
+
+      <h2>Payment Method</h2>
+
+      <div class="payment-box">
+        <label>
+          <input type="radio" value="Cash on Delivery" formControlName="payment">
+          Cash on Delivery
+        </label>
+
+        <label>
+          <input type="radio" value="UPI" formControlName="payment">
+          UPI Payment
+        </label>
+
+        <label>
+          <input type="radio" value="Card" formControlName="payment">
+          Card Payment
+        </label>
+      </div>
+
+      <button type="submit" class="place-btn">
+        Place Order
+      </button>
+
+    </form>
+
+    <div class="order-summary">
+
+      <h2>Order Summary</h2>
+
+      <div class="order-item" *ngFor="let item of cartItems">
+        <img [src]="item.image" [alt]="item.name">
+
+        <div>
+          <h3>{{ item.name }}</h3>
+          <p>Qty: {{ item.qty }}</p>
+        </div>
+
+        <strong>₹{{ item.price * item.qty }}</strong>
+      </div>
+
+      <div class="promo-box">
+        <input type="text" placeholder="Promo Code" [(ngModel)]="promoCode">
+        <button (click)="applyPromo()">Apply</button>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <b>₹{{ getSubtotal() }}</b>
+      </div>
+
+      <div class="summary-row">
+        <span>Delivery</span>
+        <b>₹{{ deliveryCharge }}</b>
+      </div>
+
+      <div class="summary-row discount" *ngIf="discount > 0">
+        <span>Discount</span>
+        <b>- ₹{{ discount }}</b>
+      </div>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <b>₹{{ getTotal() }}</b>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="success-popup" *ngIf="orderSuccess">
+    <div class="popup-card">
+      <h2>🎉 Order Placed!</h2>
+      <p>Your food order has been placed successfully.</p>
+      <button routerLink="/menu">Back To Menu</button>
+    </div>
+  </div>
+
+</section>

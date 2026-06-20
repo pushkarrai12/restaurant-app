@@ -1,0 +1,271 @@
+.tracking-page {
+  min-height: 100vh;
+  padding: 70px 7%;
+  background:
+    radial-gradient(circle at top left, #ffe0b2, transparent 30%),
+    radial-gradient(circle at bottom right, #ffd6a5, transparent 30%),
+    #fff7ed;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tracking-header {
+  text-align: center;
+  margin-bottom: 45px;
+  animation: fadeDown 0.8s ease;
+}
+
+.tracking-header span {
+  color: #ff6b00;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tracking-header h1 {
+  font-size: 52px;
+  font-weight: 900;
+  color: #111827;
+  margin: 10px 0;
+}
+
+.tracking-header p {
+  color: #6b7280;
+}
+
+.tracking-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 35px;
+}
+
+.tracking-card,
+.side-card {
+  background: white;
+  padding: 35px;
+  border-radius: 35px;
+  box-shadow: 0 20px 55px rgba(0,0,0,0.11);
+  animation: cardUp 0.8s ease;
+}
+
+.bike-animation {
+  font-size: 70px;
+  animation: bikeMove 2.2s infinite ease-in-out;
+}
+
+.tracking-card h2 {
+  color: #6b7280;
+  margin-top: 10px;
+}
+
+.tracking-card h1 {
+  color: #ff6b00;
+  font-size: 45px;
+  font-weight: 900;
+  margin-bottom: 30px;
+}
+
+.timeline {
+  display: grid;
+  gap: 25px;
+}
+
+.timeline-step {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 18px;
+  align-items: center;
+  opacity: 0.45;
+  transition: 0.4s;
+}
+
+.timeline-step.active {
+  opacity: 1;
+  transform: translateX(8px);
+}
+
+.circle {
+  width: 58px;
+  height: 58px;
+  background: #e5e7eb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 26px;
+}
+
+.timeline-step.active .circle {
+  background: #ff6b00;
+  color: white;
+  box-shadow: 0 12px 30px rgba(255,107,0,0.38);
+}
+
+.timeline-step h3 {
+  color: #111827;
+  font-weight: 900;
+  margin: 0;
+}
+
+.timeline-step p {
+  color: #6b7280;
+  margin: 5px 0 0;
+}
+
+.delivery-boy {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.delivery-boy img {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.delivery-boy h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.delivery-boy p {
+  color: #f59e0b;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.order-box {
+  background: #fff7ed;
+  padding: 25px;
+  border-radius: 25px;
+  margin-bottom: 25px;
+}
+
+.order-box h3 {
+  color: #111827;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  color: #374151;
+}
+
+.order-row.total {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 15px;
+  font-size: 22px;
+  color: #111827;
+}
+
+.support-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.support-buttons a {
+  flex: 1;
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 30px;
+  text-align: center;
+  font-weight: 900;
+  transition: 0.3s;
+}
+
+.call-btn {
+  background: #111827;
+}
+
+.wa-btn {
+  background: #25D366;
+}
+
+.support-buttons a:hover {
+  transform: translateY(-5px);
+}
+
+.map-section {
+  margin-top: 45px;
+  height: 420px;
+  border-radius: 35px;
+  overflow: hidden;
+  box-shadow: 0 20px 55px rgba(0,0,0,0.13);
+}
+
+.map-section iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bikeMove {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(35px);
+  }
+}
+
+@media(max-width: 950px) {
+  .tracking-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-header h1 {
+    font-size: 38px;
+  }
+}
+
+@media(max-width: 550px) {
+  .tracking-page {
+    padding: 50px 5%;
+  }
+
+  .tracking-card,
+  .side-card {
+    padding: 25px;
+  }
+
+  .support-buttons {
+    flex-direction: column;
+  }
+
+  .map-section {
+    height: 330px;
+  }
+}
